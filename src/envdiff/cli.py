@@ -18,7 +18,7 @@ def main(argv=None) -> int:
             ea = parse_env(f.read())
         with open(args.b, encoding="utf-8") as f:
             eb = parse_env(f.read())
-    except OSError as exc:
+    except (OSError, UnicodeError) as exc:
         print(f"envdiff: {exc}", file=sys.stderr)
         return 2
 
